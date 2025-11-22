@@ -17,9 +17,6 @@
   ],
   "author": "Your Name",
   "license": "MIT",
-  "dependencies": {
-    "axios": "^0.21.1"
-  },
   "devDependencies": {
     "live-server": "^1.2.1"
   }

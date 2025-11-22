@@ -10,7 +10,20 @@
     <div class="container">
         <h1>User Management</h1>
         <div id="search-container">
-            <input type="text" id="search-input" placeholder="Search users...">
+            <input type="text" id="search-input" placeholder="Search users by name...">
+        </div>
+        <div id="form-container">
+            <h2 id="form-title">Add User</h2>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <input type="text" id="user-name" placeholder="Name" required>
+                <input type="email" id="user-email" placeholder="Email" required>
+                <input type="text" id="user-phone" placeholder="Phone" required>
+                <div class="form-buttons">
+                    <button type="submit" id="submit-button">Add User</button>
+                    <button type="button" id="cancel-button" style="display:none;">Cancel</button>
+                </div>
+            </form>
         </div>
         <table id="user-table">
             <thead>
@@ -29,17 +42,11 @@
         <div id="pagination">
             <!-- Pagination controls will be dynamically inserted here -->
         </div>
-        <div id="form-container">
-            <h2 id="form-title">Add User</h2>
-            <form id="user-form">
-                <input type="hidden" id="user-id">
-                <input type="text" id="user-name" placeholder="Name" required>
-                <input type="email" id="user-email" placeholder="Email" required>
-                <input type="text" id="user-phone" placeholder="Phone" required>
-                <button type="submit" id="submit-button">Add User</button>
-            </form>
-        </div>
     </div>
+    
+    <!-- Load Axios TRƯỚC -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+    <!-- Load main.js SAU -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,19 +1,25 @@
-const handleError = (error) => {
-    console.error('An error occurred:', error);
-    alert('An error occurred. Please try again later.');
-};
+export function handleError(error) {
+    console.error('Error:', error);
+    alert(`Error: ${error.message}`);
+}
 
-const validateUserData = (userData) => {
-    const { name, email } = userData;
-    if (!name || !email) {
-        alert('Name and email are required fields.');
+export function validateUserData(userData) {
+    if (!userData.name || !userData.email || !userData.phone) {
+        alert('Please fill in all fields');
         return false;
     }
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(userData.email)) {
+        alert('Please enter a valid email address');
+        return false;
+    }
+    
     return true;
-};
+}
 
-const paginateArray = (array, pageSize, pageNumber) => {
-    return array.slice((pageNumber - 1) * pageSize, pageNumber * pageSize);
-};
-
-export { handleError, validateUserData, paginateArray };
+export function paginateArray(array, itemsPerPage, currentPage) {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    return array.slice(startIndex, endIndex);
+}
