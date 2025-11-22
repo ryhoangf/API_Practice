@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Web App</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User Management</h1>
+        <div id="search-container">
+            <input type="text" id="search-input" placeholder="Search users...">
+        </div>
+        <table id="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- User rows will be dynamically inserted here -->
+            </tbody>
+        </table>
+        <div id="pagination">
+            <!-- Pagination controls will be dynamically inserted here -->
+        </div>
+        <div id="form-container">
+            <h2 id="form-title">Add User</h2>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <input type="text" id="user-name" placeholder="Name" required>
+                <input type="email" id="user-email" placeholder="Email" required>
+                <input type="text" id="user-phone" placeholder="Phone" required>
+                <button type="submit" id="submit-button">Add User</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
